@@ -6,5 +6,10 @@ function Connect-AuditTenant {
     )
     Connect-MgGraph -ClientId $ClientId -TenantId $TenantId -Scopes 'Application.Read.All' -ContextScope Process -NoWelcome -ErrorAction Stop
 $context = Get-MgContext
-$context.Scopes
+    $expected = 'openid', 'profile', 'email', 'Application.Read.All'
+    $unexpected = $context.Scopes | Where-Object { $_ -notin $expected }
+    if ($unexpected) {
+        Write-Warning "Unexpected permissions: $($unexpected -join ', ')"
+    }
+    $context.Scopes
 }
