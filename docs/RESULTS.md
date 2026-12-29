@@ -23,7 +23,7 @@ All 9 expected findings were reported, with no extra findings on the fake apps. 
 
 The separate app used to create the fake apps scored 5. It was meant to have only the delegated version of `Application.ReadWrite.All`, but the application version had been granted too. That version works with no user signed in, so anyone who added a secret to the app could have changed every app in the tenant.
 
-The fix was to revoke the admin consent first and then remove the permission. Removing a permission doesn't take back access that was already granted.
+The fix was to revoke the admin consent first and then remove the permission. Removing a permission doesn't take back access that was already granted. On the next run, the app dropped to 2 points, for having no owner.
 
 ## What it missed
 
@@ -38,4 +38,3 @@ The fix was to revoke the admin consent first and then remove the permission. Re
 
 - Entra rejected a secret with a start date 30 days in the past. The fake apps use secrets that expire after five minutes instead.
 - The person who created an app wasn't added as its owner in this tenant, so the script adds owners itself.
-
