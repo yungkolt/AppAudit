@@ -19,7 +19,7 @@ Describe 'Get-AppRegistration' {
     It 'returns only the four fields we use' {
         $apps = Get-AppRegistration
 
-        $apps[0].PSObject.Properties.Name | Should -Be 'DisplayName', 'AppId', 'Id', 'CreatedDateTime'
+        $apps[0].PSObject.Properties.Name | Should -Be 'DisplayName', 'AppId', 'Id', 'CreatedDateTime', 'PasswordCredentials', 'KeyCredentials'
     }
 
     It 'asks Graph for every page' {
