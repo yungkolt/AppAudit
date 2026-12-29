@@ -1,5 +1,5 @@
 BeforeAll {
-    . "$PSScriptRoot/Connect-AuditTenant.ps1"
+    . "$PSScriptRoot/../src/Connect-AuditTenant.ps1"
     Mock Connect-MgGraph { }
     $fakeIds = @{ ClientId = 'fake-client'; TenantId = 'fake-tenant' }
 }

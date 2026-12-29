@@ -1,5 +1,5 @@
 BeforeAll {
-    . "$PSScriptRoot/New-FakeApp.ps1"
+    . "$PSScriptRoot/../test-tenant/New-FakeApp.ps1"
 }
 
 Describe 'New-FakeApp' {

@@ -1,7 +1,7 @@
 BeforeAll {
-    . "$PSScriptRoot/Get-AppOwner.ps1"
-    . "$PSScriptRoot/Get-GrantedPermission.ps1"
-    . "$PSScriptRoot/Get-AppRegistration.ps1"
+    . "$PSScriptRoot/../src/Get-AppOwner.ps1"
+    . "$PSScriptRoot/../src/Get-GrantedPermission.ps1"
+    . "$PSScriptRoot/../src/Get-AppRegistration.ps1"
 }
 
 Describe 'Get-AppRegistration' {

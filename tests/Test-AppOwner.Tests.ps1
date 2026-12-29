@@ -1,5 +1,5 @@
 BeforeAll {
-    . "$PSScriptRoot/Test-AppOwner.ps1"
+    . "$PSScriptRoot/../src/Test-AppOwner.ps1"
 
     $active = [pscustomobject]@{ Id = 'user-1'; Name = 'Active User'; Enabled = $true }
     $disabled = [pscustomobject]@{ Id = 'user-2'; Name = 'Disabled User'; Enabled = $false }

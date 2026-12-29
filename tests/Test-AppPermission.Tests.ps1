@@ -1,7 +1,7 @@
 BeforeAll {
-    . "$PSScriptRoot/Test-AppPermission.ps1"
+    . "$PSScriptRoot/../src/Test-AppPermission.ps1"
 
-    $highRisk = Import-Csv "$PSScriptRoot/HighRiskPermissions.csv"
+    $highRisk = Import-Csv "$PSScriptRoot/../src/HighRiskPermissions.csv"
 }
 
 Describe 'Test-AppPermission' {
