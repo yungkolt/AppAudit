@@ -6,7 +6,7 @@ BeforeAll {
 
 Describe 'Connect-AuditTenant' {
     It 'gives no warning when only expected permissions are present' {
-        Mock Get-MgContext { [pscustomobject]@{ Scopes = 'openid', 'profile', 'email', 'Application.Read.All' } }
+        Mock Get-MgContext { [pscustomobject]@{ Scopes = 'openid', 'profile', 'email', 'Application.Read.All', 'User.Read.All' } }
 
         Connect-AuditTenant @fakeIds -WarningVariable warnings -WarningAction SilentlyContinue
 
@@ -14,7 +14,7 @@ Describe 'Connect-AuditTenant' {
     }
 
     It 'warns and names an unexpected permission' {
-        Mock Get-MgContext { [pscustomobject]@{ Scopes = 'Application.Read.All', 'Application.ReadWrite.All' } }
+        Mock Get-MgContext { [pscustomobject]@{ Scopes = 'Application.Read.All', 'User.Read.All', 'Application.ReadWrite.All' } }
 
         Connect-AuditTenant @fakeIds -WarningVariable warnings -WarningAction SilentlyContinue
 
@@ -22,8 +22,15 @@ Describe 'Connect-AuditTenant' {
     }
 
     It 'stops when Application.Read.All is missing' {
-        Mock Get-MgContext { [pscustomobject]@{ Scopes = 'openid', 'profile' } }
+        Mock Get-MgContext { [pscustomobject]@{ Scopes = 'openid', 'User.Read.All' } }
 
-        { Connect-AuditTenant @fakeIds } | Should -Throw '*Application.Read.All was not granted*'
+        { Connect-AuditTenant @fakeIds } | Should -Throw 'Application.Read.All was not granted*'
+    }
+
+    It 'stops when User.Read.All is missing' {
+        Mock Get-MgContext { [pscustomobject]@{ Scopes = 'openid', 'Application.Read.All' } }
+
+        { Connect-AuditTenant @fakeIds } | Should -Throw 'User.Read.All was not granted*'
     }
 }
+

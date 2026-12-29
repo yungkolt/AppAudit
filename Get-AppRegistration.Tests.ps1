@@ -1,4 +1,5 @@
 BeforeAll {
+    . "$PSScriptRoot/Get-AppOwner.ps1"
     . "$PSScriptRoot/Get-AppRegistration.ps1"
 }
 
@@ -8,6 +9,9 @@ Describe 'Get-AppRegistration' {
             [pscustomobject]@{ DisplayName = 'Fake App 1'; AppId = 'app-1'; Id = 'object-1'; CreatedDateTime = [datetime]'2026-01-01'; Notes = 'extra' }
             [pscustomobject]@{ DisplayName = 'Fake App 2'; AppId = 'app-2'; Id = 'object-2'; CreatedDateTime = [datetime]'2026-01-02'; Notes = 'extra' }
         }
+        Mock Get-MgApplicationOwner {
+            [pscustomobject]@{ Id = 'user-1'; AdditionalProperties = @{ displayName = 'Example User'; accountEnabled = $false } }
+        }
     }
 
     It 'returns every app' {
@@ -16,10 +20,10 @@ Describe 'Get-AppRegistration' {
         $apps.Count | Should -Be 2
     }
 
-    It 'returns only the four fields we use' {
+    It 'returns only the fields we use' {
         $apps = Get-AppRegistration
 
-        $apps[0].PSObject.Properties.Name | Should -Be 'DisplayName', 'AppId', 'Id', 'CreatedDateTime', 'PasswordCredentials', 'KeyCredentials'
+        $apps[0].PSObject.Properties.Name | Should -Be 'DisplayName', 'AppId', 'Id', 'CreatedDateTime', 'PasswordCredentials', 'KeyCredentials', 'Owners'
     }
 
     It 'asks Graph for every page' {
@@ -27,4 +31,18 @@ Describe 'Get-AppRegistration' {
 
         Should -Invoke Get-MgApplication -Times 1 -Exactly -ParameterFilter { $All }
     }
+
+    It 'records whether each owner is enabled' {
+        $apps = Get-AppRegistration
+
+        $apps[0].Owners[0].Name | Should -Be 'Example User'
+        $apps[0].Owners[0].Enabled | Should -Be $false
+    }
+
+    It 'stops if owners cannot be read' {
+        Mock Get-MgApplicationOwner { throw 'Graph error' }
+
+        { Get-AppRegistration } | Should -Throw 'Graph error'
+    }
 }
+

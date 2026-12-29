@@ -4,12 +4,17 @@ function Connect-AuditTenant {
         [Parameter(Mandatory)] [string] $ClientId,
         [Parameter(Mandatory)] [string] $TenantId
     )
-    Connect-MgGraph -ClientId $ClientId -TenantId $TenantId -Scopes 'Application.Read.All' -ContextScope Process -NoWelcome -ErrorAction Stop
+    $required = 'Application.Read.All', 'User.Read.All'
+
+    Connect-MgGraph -ClientId $ClientId -TenantId $TenantId -Scopes $required -ContextScope Process -NoWelcome -ErrorAction Stop
     $context = Get-MgContext
-    if ('Application.Read.All' -notin $context.Scopes) {
-        throw 'Application.Read.All was not granted. Check the API permissions and admin consent on the app registration.'
+
+    $missing = $required | Where-Object { $_ -notin $context.Scopes }
+    if ($missing) {
+        throw "$($missing -join ', ') was not granted. Check the API permissions and admin consent on the app registration."
     }
-    $expected = 'openid', 'profile', 'email', 'Application.Read.All'
+
+    $expected = @('openid', 'profile', 'email') + $required
     $unexpected = $context.Scopes | Where-Object { $_ -notin $expected }
     if ($unexpected) {
         Write-Warning "Unexpected permissions: $($unexpected -join ', ')"
