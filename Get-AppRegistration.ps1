@@ -3,6 +3,7 @@ function Get-AppRegistration {
     param()
 
     $apps = Get-MgApplication -All -Property 'id', 'appId', 'displayName', 'createdDateTime', 'passwordCredentials', 'keyCredentials' -ErrorAction Stop
+    $granted = Get-GrantedPermission
 
     foreach ($app in $apps) {
         [pscustomobject]@{
@@ -13,6 +14,7 @@ function Get-AppRegistration {
             PasswordCredentials = $app.PasswordCredentials
             KeyCredentials      = $app.KeyCredentials
             Owners              = @(Get-AppOwner -ApplicationId $app.Id)
+            GrantedPermissions  = @($granted | Where-Object { $_.AppId -eq $app.AppId } | ForEach-Object { $_.Permission })
         }
     }
 }

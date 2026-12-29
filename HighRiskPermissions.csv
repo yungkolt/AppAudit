@@ -1,0 +1,15 @@
+Permission,Reason
+RoleManagement.ReadWrite.Directory,Can make any account a Global Administrator
+AppRoleAssignment.ReadWrite.All,Can grant itself any other Graph permission
+Application.ReadWrite.All,Can add a secret to a more powerful app and sign in as it
+Directory.ReadWrite.All,Can change groups and other directory objects to gain access
+Group.ReadWrite.All,Can add members to groups that give access
+User.ReadWrite.All,Can change user details that decide group membership
+UserAuthenticationMethod.ReadWrite.All,Can create a sign-in pass for another user and take over the account
+Policy.ReadWrite.ConditionalAccess,Can weaken sign-in rules or lock everyone out
+Mail.Read,Can read every mailbox
+Mail.ReadWrite,Can read and change mail in every mailbox
+Mail.Send,Can send mail as any user
+Files.Read.All,Can read every file in OneDrive and SharePoint
+Files.ReadWrite.All,Can read and change every file in OneDrive and SharePoint
+Sites.FullControl.All,Has full control of every SharePoint site

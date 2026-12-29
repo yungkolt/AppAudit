@@ -1,5 +1,6 @@
 BeforeAll {
     . "$PSScriptRoot/Get-AppOwner.ps1"
+    . "$PSScriptRoot/Get-GrantedPermission.ps1"
     . "$PSScriptRoot/Get-AppRegistration.ps1"
 }
 
@@ -12,6 +13,7 @@ Describe 'Get-AppRegistration' {
         Mock Get-MgApplicationOwner {
             [pscustomobject]@{ Id = 'user-1'; AdditionalProperties = @{ displayName = 'Example User'; accountEnabled = $false } }
         }
+        Mock Get-GrantedPermission { [pscustomobject]@{ AppId = 'app-2'; Permission = 'Mail.Read' } }
     }
 
     It 'returns every app' {
@@ -23,7 +25,7 @@ Describe 'Get-AppRegistration' {
     It 'returns only the fields we use' {
         $apps = Get-AppRegistration
 
-        $apps[0].PSObject.Properties.Name | Should -Be 'DisplayName', 'AppId', 'Id', 'CreatedDateTime', 'PasswordCredentials', 'KeyCredentials', 'Owners'
+        $apps[0].PSObject.Properties.Name | Should -Be 'DisplayName', 'AppId', 'Id', 'CreatedDateTime', 'PasswordCredentials', 'KeyCredentials', 'Owners', 'GrantedPermissions'
     }
 
     It 'asks Graph for every page' {
@@ -43,6 +45,13 @@ Describe 'Get-AppRegistration' {
         Mock Get-MgApplicationOwner { throw 'Graph error' }
 
         { Get-AppRegistration } | Should -Throw 'Graph error'
+    }
+
+    It 'gives each app only its own granted permissions' {
+        $apps = Get-AppRegistration
+
+        $apps[0].GrantedPermissions.Count | Should -Be 0
+        $apps[1].GrantedPermissions | Should -Be 'Mail.Read'
     }
 }
 
