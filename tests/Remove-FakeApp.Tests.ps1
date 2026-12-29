@@ -1,5 +1,5 @@
 BeforeAll {
-    . "$PSScriptRoot/Remove-FakeApp.ps1"
+    . "$PSScriptRoot/../test-tenant/Remove-FakeApp.ps1"
 }
 
 Describe 'Remove-FakeApp' {

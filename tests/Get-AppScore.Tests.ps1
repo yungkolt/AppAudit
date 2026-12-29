@@ -1,5 +1,5 @@
 BeforeAll {
-    . "$PSScriptRoot/Get-AppScore.ps1"
+    . "$PSScriptRoot/../src/Get-AppScore.ps1"
 
     function New-Finding($AppName, $Check, $Reason = 'Example reason') {
         [pscustomobject]@{ AppName = $AppName; AppId = "id-$AppName"; Check = $Check; Reason = $Reason }

@@ -1,5 +1,5 @@
 BeforeAll {
-    . "$PSScriptRoot/Test-AppCredential.ps1"
+    . "$PSScriptRoot/../src/Test-AppCredential.ps1"
 
     $now = (Get-Date).ToUniversalTime()
     $expired = [pscustomobject]@{ EndDateTime = $now.AddDays(-1) }

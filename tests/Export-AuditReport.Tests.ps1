@@ -1,5 +1,5 @@
 BeforeAll {
-    . "$PSScriptRoot/Export-AuditReport.ps1"
+    . "$PSScriptRoot/../src/Export-AuditReport.ps1"
 }
 
 Describe 'Export-AuditReport' {

@@ -1,5 +1,5 @@
 BeforeAll {
-    . "$PSScriptRoot/Get-GrantedPermission.ps1"
+    . "$PSScriptRoot/../src/Get-GrantedPermission.ps1"
 }
 
 Describe 'Get-GrantedPermission' {

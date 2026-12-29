@@ -1,6 +1,6 @@
 BeforeAll {
-    . "$PSScriptRoot/New-FakeApp.ps1"
-    . "$PSScriptRoot/New-FakeAppSet.ps1"
+    . "$PSScriptRoot/../test-tenant/New-FakeApp.ps1"
+    . "$PSScriptRoot/../test-tenant/New-FakeAppSet.ps1"
 }
 
 Describe 'New-FakeAppSet' {

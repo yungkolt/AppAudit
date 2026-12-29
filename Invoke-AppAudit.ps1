@@ -5,22 +5,16 @@ param(
     [string] $Folder = "$PSScriptRoot/reports"
 )
 
-. "$PSScriptRoot/Connect-AuditTenant.ps1"
-. "$PSScriptRoot/Get-AppOwner.ps1"
-. "$PSScriptRoot/Get-GrantedPermission.ps1"
-. "$PSScriptRoot/Get-AppRegistration.ps1"
-. "$PSScriptRoot/Test-AppCredential.ps1"
-. "$PSScriptRoot/Test-AppOwner.ps1"
-. "$PSScriptRoot/Test-AppPermission.ps1"
-. "$PSScriptRoot/Get-AppScore.ps1"
-. "$PSScriptRoot/Export-AuditReport.ps1"
+foreach ($file in Get-ChildItem "$PSScriptRoot/src/*.ps1") {
+    . $file.FullName
+}
 
 # Collect
 Connect-AuditTenant -ClientId $ClientId -TenantId $TenantId | Out-Null
 $apps = @(Get-AppRegistration)
 
 # Check
-$highRisk = Import-Csv "$PSScriptRoot/HighRiskPermissions.csv"
+$highRisk = Import-Csv "$PSScriptRoot/src/HighRiskPermissions.csv"
 $findings = @($apps | Test-AppCredential) + @($apps | Test-AppOwner) + @($apps | Test-AppPermission -HighRisk $highRisk)
 
 # Score
@@ -31,4 +25,5 @@ Export-AuditReport -Score $scores -AppCount $apps.Count -Folder $Folder
 "Checked $($apps.Count) app registrations. $($scores.Count) have at least one problem."
 $scores | Format-Table Score, AppName, @{ n = 'Reasons'; e = { $_.Reasons -join '; ' } } -Wrap
 "Full report: $(Join-Path $Folder 'report.html')"
+
 
