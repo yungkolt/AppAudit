@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install modules
+        shell: pwsh
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module Pester, PSScriptAnalyzer, Microsoft.Graph.Authentication, Microsoft.Graph.Applications -Force
+
+      - name: Check the code for common mistakes
+        shell: pwsh
+        run: Invoke-ScriptAnalyzer -Path . -Settings ./PSScriptAnalyzerSettings.psd1 -EnableExit
+
+      - name: Run the tests
+        shell: pwsh
+        run: Invoke-Pester -CI -Output Detailed
